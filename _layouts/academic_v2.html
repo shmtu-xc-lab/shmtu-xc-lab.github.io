@@ -1,0 +1,98 @@
+{% assign lang = page.v2_lang | default: 'en' %}
+{% assign profile = site.data.academic_v2 %}
+{% assign page_type = page.v2_page | default: 'home' %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% unless page_type == 'home' %}{{ page.title | escape }} · {% endunless %}Xuechao Wang</title>
+  <meta name="description" content="Xuechao Wang — Shanghai Maritime University. Deep learning, computer vision, explainable AI, and foundation models.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="{{ '/assets/css/academic-v2.css' | relative_url }}">
+</head>
+<body data-page="{{ page_type }}" data-language="{{ lang }}" data-base="{{ site.baseurl }}">
+  <div id="academic-app">
+    {%- comment -%}Useful static fallback, also available to search engines before enhancement.{%- endcomment -%}
+    {% if lang == 'zh' %}{% assign prefix = '/zh' %}{% else %}{% assign prefix = '' %}{% endif %}
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="{{ prefix | append: '/' | relative_url }}">{% if lang == 'zh' %}{{ profile.name_zh }}{% else %}{{ profile.name }}{% endif %}</a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="{{ prefix | append: '/' | relative_url }}">{% if lang == 'zh' %}首页{% else %}Home{% endif %}</a>
+          <a href="{{ prefix | append: '/research/' | relative_url }}">{% if lang == 'zh' %}研究{% else %}Research{% endif %}</a>
+          <a href="{{ prefix | append: '/publications/' | relative_url }}">{% if lang == 'zh' %}论文{% else %}Publications{% endif %}</a>
+          <a href="{{ prefix | append: '/teaching/' | relative_url }}">{% if lang == 'zh' %}教学{% else %}Teaching{% endif %}</a>
+          <a href="{{ prefix | append: '/cv/' | relative_url }}">{% if lang == 'zh' %}简历{% else %}CV{% endif %}</a>
+          {% if lang == 'zh' %}<a class="language" href="{{ '/' | relative_url }}">EN</a>{% else %}<a class="language" href="{{ '/zh/' | relative_url }}">中文</a>{% endif %}
+        </nav>
+      </div>
+    </header>
+    <main class="container" id="main-content">
+      {% if page_type == 'home' %}
+      <section class="hero">
+        <img class="profile-image" src="{{ profile.photo | relative_url }}" alt="{{ profile.photo_alt[lang] | escape }}">
+        <div>
+          <h1 class="profile-name">{% if lang == 'zh' %}{{ profile.name_zh }}{% else %}{{ profile.name }}{% endif %}</h1>
+          <p class="profile-role">{{ profile.role[lang] | escape }}</p>
+          <p class="affiliation">{{ profile.affiliation[lang] | escape }}</p>
+          <p class="bio">{{ profile.bio[lang] | escape }}</p>
+          <div class="profile-links">{% for item in profile.links %}<a href="{{ item.url | escape }}">{{ item.label | escape }}</a>{% endfor %}</div>
+        </div>
+      </section>
+      {% else %}
+      <div class="page-intro"><h1>{{ page.title | escape }}</h1></div>
+      {% endif %}
+      {% if page_type == 'home' or page_type == 'research' %}
+      <section class="section">
+        <h2>{% if lang == 'zh' %}研究方向{% else %}Research Interests{% endif %}</h2>
+        <div class="interest-grid">
+          {% for item in profile.interests %}<div class="interest"><h3>{{ item.title[lang] | escape }}</h3><p>{{ item.description[lang] | escape }}</p></div>{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% if page_type == 'home' or page_type == 'publications' %}
+      <section class="section">
+        <h2>{% if lang == 'zh' %}论文{% else %}Publications{% endif %}</h2>
+        {% for paper in profile.publications %}
+          {% if page_type == 'home' and paper.selected != true %}{% continue %}{% endif %}
+          <article class="publication no-image"><div>
+            <h3 class="pub-title"><a href="{{ paper.paper | escape }}">{{ paper.title | escape }}</a></h3>
+            <p class="pub-authors">{{ paper.authors | join: ', ' | escape }}</p>
+            <p class="pub-venue">{{ paper.venue | escape }}, {{ paper.year }}</p>
+          </div></article>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% if page_type == 'home' or page_type == 'research' %}
+      <section class="section"><h2>{% if lang == 'zh' %}科研项目{% else %}Research Projects{% endif %}</h2>
+        <div class="projects-grid">{% for item in profile.projects %}<article class="project"><h3>{{ item.title[lang] | escape }}</h3><p>{{ item.description[lang] | escape }}</p></article>{% endfor %}</div>
+      </section>
+      {% endif %}
+      {% if page_type == 'home' %}
+      <section class="section"><h2>{% if lang == 'zh' %}最新动态{% else %}News{% endif %}</h2>
+        <ul class="news-list">{% for item in profile.news %}<li><span class="news-date">{{ item.date }}</span><span>{{ item.text[lang] | escape }}</span></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+      {% if page_type == 'cv' %}
+      <section class="section"><h2>{% if lang == 'zh' %}教育经历{% else %}Education{% endif %}</h2>
+        {% for item in profile.education %}<article class="record"><div><h3>{{ item.degree[lang] | escape }}</h3><p>{{ item.institution[lang] | escape }}</p></div><span class="record-date">{{ item.dates }}</span></article>{% endfor %}
+      </section>
+      {% endif %}
+      {% if page_type == 'cv' or page_type == 'teaching' %}
+      <section class="section"><h2>{% if lang == 'zh' %}教学与指导{% else %}Teaching & Mentoring{% endif %}</h2>
+        {% for item in profile.teaching %}<article class="record"><div><h3>{{ item.title[lang] | escape }}</h3><p>{{ item.description[lang] | escape }}</p></div><span class="record-date">{{ item.dates }}</span></article>{% endfor %}
+      </section>
+      {% endif %}
+      {% if page_type == 'cv' %}
+      <section class="section"><h2>{% if lang == 'zh' %}荣誉与奖励{% else %}Awards{% endif %}</h2>
+        {% for item in profile.awards %}<article class="record"><h3>{{ item.title[lang] | escape }}</h3><span class="record-date">{{ item.dates }}</span></article>{% endfor %}
+      </section>
+      {% endif %}
+    </main>
+    <footer class="site-footer"><div class="container footer-inner">© 2026 Xuechao Wang</div></footer>
+  </div>
+  <script type="application/json" id="academic-data">{{ profile | jsonify }}</script>
+  <script src="{{ '/assets/js/academic-v2.js' | relative_url }}" defer></script>
+</body>
+</html>

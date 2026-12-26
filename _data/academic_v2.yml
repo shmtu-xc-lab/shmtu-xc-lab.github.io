@@ -1,0 +1,153 @@
+# Version 2 website content. Edit this file to update the English/Chinese pages together.
+name: Xuechao Wang
+name_zh: 王学超
+photo: /images/xuechao.png
+photo_alt:
+  en: Existing profile photograph of a coastal landscape
+  zh: 原主页使用的海岸风景照片
+role:
+  en: Lecturer in Information and Computing Science
+  zh: 信息与计算科学专任教师
+affiliation:
+  en: Shanghai Maritime University
+  zh: 上海海事大学
+bio:
+  en: I am a faculty member at Shanghai Maritime University. I received my Ph.D. in Computer Science from Ghent University, under the supervision of Michael Ruzhansky and Sven Nõmm. My research focuses on deep learning, computer vision and artificial intelligence, with an emphasis on efficient models, explainable AI and foundation models.
+  zh: 我现任上海海事大学信息与计算科学专任教师，获比利时根特大学计算机科学博士学位，师从 Michael Ruzhansky 和 Sven Nõmm 教授。主要研究方向为深度学习、计算机视觉和人工智能，重点关注高效深度学习、可解释人工智能及基础模型。
+links:
+  # Add the confirmed current institutional email as a mailto link here.
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?hl=en&user=OrhKxR0AAAAJ
+  - label: ORCID
+    url: https://orcid.org/0009-0002-3067-1465
+  - label: GitHub
+    url: https://github.com/xc-lab
+interests:
+  - title: {en: "Efficient Deep Learning", zh: "高效深度学习"}
+    description: {en: "Lightweight architectures and efficient learning from complex, multidimensional data.", zh: "面向复杂多维数据的轻量化模型与高效学习方法。"}
+  - title: {en: "Explainable AI", zh: "可解释人工智能"}
+    description: {en: "Interpretable representations and explainable predictions for trustworthy AI.", zh: "研究可解释特征表征和预测方法，构建可信人工智能。"}
+  - title: {en: "Foundation Models", zh: "基础模型"}
+    description: {en: "Adaptation and generalization of foundation models for visual understanding.", zh: "面向视觉理解的基础模型适配与泛化。"}
+publications:
+  - id: pointexplainer
+    title: "PointExplainer: towards transparent Parkinson's disease diagnosis"
+    authors: [Xuechao Wang, Sven Nõmm, Junqing Huang, Kadri Medijainen, Aaro Toomela, Michael Ruzhansky]
+    venue: Information Fusion
+    year: 2026
+    type: journal
+    selected: true
+    doi: 10.1016/j.inffus.2025.104064
+    paper: https://doi.org/10.1016/j.inffus.2025.104064
+    arxiv: https://arxiv.org/abs/2505.03833
+    image: ""
+    summary: {en: "Point-level interpretability for dynamic handwriting-based diagnostic models.", zh: "面向动态手写诊断模型的点级可解释性研究。"}
+  - id: lstm-cnn
+    title: "LSTM-CNN: An efficient diagnostic network for Parkinson's disease utilizing dynamic handwriting analysis"
+    authors: [Xuechao Wang, Junqing Huang, Marianna Chatzakou, Kadri Medijainen, Aaro Toomela, Sven Nõmm, Michael Ruzhansky]
+    venue: Computer Methods and Programs in Biomedicine
+    year: 2024
+    type: journal
+    selected: true
+    paper: https://www.sciencedirect.com/science/article/pii/S0169260724000622
+    arxiv: https://arxiv.org/abs/2311.11756
+    image: ""
+    summary: {en: "Efficient neural modeling of dynamic handwriting signals.", zh: "面向动态手写信号的高效神经网络建模。"}
+  - id: multidimensional-cnn
+    title: "Comparison of one- two- and three-dimensional CNN models for drawing-test-based diagnostics of the Parkinson’s disease"
+    authors: [Xuechao Wang, Junqing Huang, Marianna Chatzakou, Sven Nõmm, Elli Valla, Kadri Medijainen, Pille Taba, Aaro Toomela, Michael Ruzhansky]
+    venue: Biomedical Signal Processing and Control
+    year: 2024
+    type: journal
+    selected: true
+    doi: 10.1016/j.bspc.2023.105436
+    paper: https://doi.org/10.1016/j.bspc.2023.105436
+    arxiv: https://arxiv.org/abs/2309.14288
+    image: ""
+    summary: {en: "A comparative study of one-, two- and three-dimensional representations for drawing analysis.", zh: "比较绘图分析中一维、二维和三维数据表征与模型。"}
+  - id: lightweight-cnn
+    title: "A Light-weight CNN Model for Efficient Parkinson's Disease Diagnostics"
+    authors: [Xuechao Wang, Junqing Huang, Marianna Chatzakou, Kadri Medijainen, Pille Taba, Aaro Toomela, Sven Nõmm, Michael Ruzhansky]
+    venue: 36th IEEE International Symposium on Computer-Based Medical Systems (CBMS)
+    year: 2023
+    type: conference
+    selected: true
+    paper: https://ieeexplore.ieee.org/document/10178828
+    arxiv: https://arxiv.org/abs/2302.00973
+    award: {en: "TCCLS Best Student Paper Award", zh: "TCCLS 最佳学生论文奖"}
+    image: ""
+    summary: {en: "A lightweight convolutional network for efficient analysis of handwriting tests.", zh: "面向高效手写测试分析的轻量卷积神经网络。"}
+  - id: semi-sparsity
+    title: Semi-Sparsity for Smoothing Filters
+    authors: [Junqing Huang, Haihui Wang, Xuechao Wang, Michael Ruzhansky]
+    venue: IEEE Transactions on Image Processing
+    year: 2023
+    type: journal
+    selected: false
+    paper: https://ieeexplore.ieee.org/document/10054601
+    arxiv: https://arxiv.org/abs/2107.00627
+  - id: efficient-neural-network
+    title: "An Efficient Neural Network for the Diagnosis of Parkinson’s Disease Using Dynamic Handwriting Analysis"
+    authors: [Xuechao Wang, Sven Nõmm, Junqing Huang, Marianna Chatzakou, Michael Ruzhansky]
+    venue: Extended Abstracts MWCAPDE 2023
+    year: 2024
+    type: chapter
+    selected: false
+    paper: https://link.springer.com/chapter/10.1007/978-3-031-41665-1_11
+    doi: 10.1007/978-3-031-41665-1_11
+  - id: text-matching
+    title: Text Matching as Time Series Matching
+    authors: [Xuechao Wang]
+    venue: Extended Abstracts 2021/2022
+    year: 2024
+    type: chapter
+    selected: false
+    paper: https://link.springer.com/chapter/10.1007/978-3-031-42539-4_32
+    doi: 10.1007/978-3-031-42539-4_32
+  - id: particle-small-data
+    title: Performing Particle Image Segmentation on an Extremely Small Dataset
+    authors: [Marianna Chatzakou, Junqing Huang, Bogdan V. Parakhonskiy, Michael Ruzhansky, Andre G. Skirtach, Junnan Song, Xuechao Wang]
+    venue: Extended Abstracts 2021/2022
+    year: 2024
+    type: chapter
+    selected: false
+    paper: https://link.springer.com/chapter/10.1007/978-3-031-42539-4_33
+    doi: 10.1007/978-3-031-42539-4_33
+projects:
+  - title: {en: "Dynamic Handwriting Analysis", zh: "动态手写分析"}
+    description: {en: "Multidimensional modeling and efficient, interpretable deep learning for digital handwriting analysis.", zh: "面向数字化手写数据的多维建模、高效深度学习与可解释性研究。"}
+    publication: pointexplainer
+  - title: {en: "Microscopic Particle Segmentation", zh: "显微粒子分割"}
+    description: {en: "Data-efficient visual segmentation for microscopic particle images.", zh: "面向显微粒子图像的数据高效视觉分割方法。"}
+    publication: particle-small-data
+news:
+  - date: "2026.11"
+    text: {en: "Joined Shanghai Maritime University as a faculty member.", zh: "入职上海海事大学。"}
+  - date: "2026.01"
+    text: {en: "Received the Ph.D. degree in Computer Science from Ghent University.", zh: "获得比利时根特大学计算机科学博士学位。"}
+  - date: "2023"
+    text: {en: "Received the TCCLS Best Student Paper Award at IEEE CBMS.", zh: "获 IEEE CBMS 会议 TCCLS 最佳学生论文奖。"}
+education:
+  - degree: {en: "Ph.D. in Computer Science", zh: "计算机科学博士"}
+    institution: {en: "Ghent University, Belgium", zh: "比利时根特大学"}
+    dates: "2021.09 – 2026.01"
+  - degree: {en: "M.Sc. in Applied Mathematics", zh: "应用数学硕士"}
+    institution: {en: "Beihang University, China", zh: "北京航空航天大学"}
+    dates: "2018.09 – 2021.01"
+  - degree: {en: "B.Sc. in Mathematics", zh: "数学学士"}
+    institution: {en: "Shandong Normal University, China", zh: "山东师范大学"}
+    dates: "2014.09 – 2018.09"
+teaching:
+  - title: {en: "Teaching Assistant", zh: "教学助理"}
+    description: {en: "Higher Mathematics in Liberal Arts · Beihang University", zh: "文科高等数学 · 北京航空航天大学"}
+    dates: "2020"
+  - title: {en: "Undergraduate Innovation & Entrepreneurship Program Mentor", zh: "大学生创新创业项目导师"}
+    description: {en: "Beihang University", zh: "北京航空航天大学"}
+    dates: "2020"
+awards:
+  - title: {en: "TCCLS Best Student Paper Award · IEEE CBMS", zh: "TCCLS 最佳学生论文奖 · IEEE CBMS"}
+    dates: "2023"
+  - title: {en: "Special Research Fund · Ghent University", zh: "根特大学特别研究基金"}
+    dates: "2025"
+  - title: {en: "Full PhD Scholarship · Ghent Analysis & PDE Center", zh: "根特分析与偏微分方程中心全额博士奖学金"}
+    dates: "2021"
