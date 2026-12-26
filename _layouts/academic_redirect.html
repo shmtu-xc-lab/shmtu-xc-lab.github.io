@@ -1,0 +1,6 @@
+{% assign lang = page.v2_lang | default: 'en' %}
+{% if lang == 'zh' %}{% assign home = '/zh/' %}{% else %}{% assign home = '/' %}{% endif %}
+{% assign target = home | relative_url | append: '#' | append: page.v2_target %}
+<!doctype html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Xuechao Wang</title><meta http-equiv="refresh" content="0; url={{ target | escape }}"><link rel="canonical" href="{{ target | escape }}"></head>
+<body><main><p><a href="{{ target | escape }}">{% if lang == 'zh' %}前往主页{% else %}Continue to the homepage{% endif %}</a></p></main></body></html>

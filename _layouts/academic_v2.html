@@ -1,0 +1,167 @@
+{% assign lang = page.v2_lang | default: 'en' %}
+{% assign profile = site.data.academic_v2 %}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if lang == 'zh' %}{{ profile.name_zh }}{% else %}{{ profile.name }}{% endif %}</title>
+  <meta name="description" content="Xuechao Wang — Shanghai Maritime University. Big data analysis, amodal segmentation, vision foundation models, and explainable AI.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/academic-v2.css' | relative_url }}">
+</head>
+<body data-page="home" data-language="{{ lang }}" data-base="{{ site.baseurl }}">
+  <div id="academic-app">
+    {%- comment -%}Static accessible homepage before JavaScript enhancement.{%- endcomment -%}
+    <header class="site-header" id="top">
+      <div class="container nav-shell">
+        <a class="brand brand-logo" href="#home" aria-label="{{ profile.lab_logo_alt | escape }} — {% if lang == 'zh' %}首页{% else %}Home{% endif %}">
+          <img class="lab-logo" src="{{ profile.lab_logo | relative_url }}" alt="{{ profile.lab_logo_alt | escape }}">
+        </a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="#home">{% if lang == 'zh' %}首页{% else %}Home{% endif %}</a>
+          <a href="#research-group">{% if lang == 'zh' %}科研团队{% else %}Group{% endif %}</a>
+          <a href="#projects">{% if lang == 'zh' %}项目{% else %}Projects{% endif %}</a>
+          <a href="#selected-publications">{% if lang == 'zh' %}论文{% else %}Publications{% endif %}</a>
+          <a href="#career">{% if lang == 'zh' %}职业经历{% else %}Career{% endif %}</a>
+          <a href="#awards">{% if lang == 'zh' %}荣誉与奖励{% else %}Awards{% endif %}</a>
+          <a href="#patents">{% if lang == 'zh' %}专利{% else %}Patents{% endif %}</a>
+          {% if lang == 'zh' %}<a class="language" href="{{ '/' | relative_url }}">EN</a>{% else %}<a class="language" href="{{ '/zh/' | relative_url }}">中文</a>{% endif %}
+        </nav>
+      </div>
+    </header>
+    <main class="container" id="main-content">
+      <section class="hero" id="home">
+        <figure class="profile-portrait">
+          <img class="profile-image" src="{{ profile.photo | relative_url }}" alt="{{ profile.photo_alt[lang] | escape }}">
+          <figcaption class="profile-motto">{{ profile.photo_motto[lang] | escape }}</figcaption>
+        </figure>
+        <div>
+          <h1 class="profile-name">{% if lang == 'zh' %}{{ profile.name_zh }}<span class="native-name">{{ profile.name }}</span>{% else %}{{ profile.name }}<span class="native-name">{{ profile.name_zh }}</span>{% endif %}</h1>
+          <p class="profile-role">{{ profile.role[lang] | escape }}</p>
+          <p class="affiliation">{{ profile.affiliation[lang] | escape }}</p>
+          {% if profile.email %}<p class="profile-email"><a href="mailto:{{ profile.email | escape }}">{{ profile.email | escape }}</a></p>{% endif %}
+          <p class="bio">{{ profile.bio[lang] | escape }}</p>
+          <div class="profile-links">{% for item in profile.links %}<a href="{{ item.url | escape }}">{{ item.label | escape }}</a>{% endfor %}</div>
+        </div>
+      </section>
+      <section class="section" id="news"><h2>{% if lang == 'zh' %}最新动态{% else %}News{% endif %}</h2>
+        {% assign sorted_news = profile.news | sort: 'date' | reverse %}
+        {% assign prev_year = '' %}
+        {% for item in sorted_news %}
+          {% assign news_year = item.date | slice: 0, 4 %}
+          {% if news_year != prev_year %}
+            {% unless forloop.first %}</ul></details>{% endunless %}
+            <details class="news-year"{% if forloop.first %} open{% endif %}><summary class="news-year-summary">{{ news_year }}</summary><ul class="news-list">
+            {% assign prev_year = news_year %}
+          {% endif %}
+          <li><time class="news-date">{{ item.date }}</time><span class="news-text">{% if item.parts %}{% for part in item.parts %}{% if part.url %}<a href="{{ part.url | escape }}">{{ part.text[lang] | escape }}</a>{% else %}{{ part.text[lang] | escape }}{% endif %}{% endfor %}{% else %}{{ item.text[lang] | escape }}{% endif %}</span></li>
+          {% if forloop.last %}</ul></details>{% endif %}
+        {% endfor %}
+      </section>
+      <section class="section" id="research-group" aria-labelledby="research-group-heading">
+        <div class="section-header"><h2 id="research-group-heading">{% if lang == 'zh' %}科研团队{% else %}Research Group{% endif %}</h2></div>
+        <p class="research-group-intro">{{ profile.research_group.introduction[lang] | escape }}{% if profile.email %}<a href="mailto:{{ profile.email | escape }}">{{ profile.research_group.contact[lang] | escape }}</a>{% else %}{{ profile.research_group.contact[lang] | escape }}{% endif %}{{ profile.research_group.ending[lang] | escape }}</p>
+      </section>
+      <section class="section" id="projects">
+        <div class="section-header"><h2>{% if lang == 'zh' %}项目{% else %}Projects{% endif %}</h2></div>
+        {% assign modes = 'ongoing,completed' | split: ',' %}
+        {% for mode in modes %}
+          {% assign items = profile.projects | where: 'status', mode %}
+          <details class="project-panel"{% if mode == 'ongoing' %} open{% endif %}>
+            <summary class="news-year-summary">{% if mode == 'ongoing' %}{% if lang == 'zh' %}正在进行{% else %}Ongoing{% endif %}{% else %}{% if lang == 'zh' %}已完成{% else %}Completed{% endif %}{% endif %} ({{ items.size }})</summary>
+            {% for item in items %}
+              <article class="project"><h3 class="project-title">{{ item.title[lang] | escape }}</h3><dl class="project-meta">
+                {% assign fields = 'type,role,period,funding,funder,institution,pi' | split: ',' %}
+                {% assign labels_en = 'Type,Role,Period,Funding,Funder,Institution,Principal Investigator' | split: ',' %}
+                {% assign labels_zh = '类型,个人角色,时间,经费,资助方,机构,项目负责人' | split: ',' %}
+                {% for field in fields %}{% assign value = item[field] %}
+                  <div class="project-field"><dt class="project-label">{% if lang == 'zh' %}{{ labels_zh[forloop.index0] }}{% else %}{{ labels_en[forloop.index0] }}{% endif %}</dt><dd class="project-value">{{ value[lang] | default: value | escape }}</dd></div>
+                {% endfor %}
+              </dl></article>
+            {% endfor %}
+          </details>
+        {% endfor %}
+      </section>
+      <section class="section" id="selected-publications">
+        <div class="section-header"><h2>{% if lang == 'zh' %}论文{% else %}Publications{% endif %}</h2>
+          {% for item in profile.links %}{% if item.label == 'Google Scholar' %}<a href="{{ item.url | escape }}">{% if lang == 'zh' %}全部论文{% else %}All publications{% endif %} →</a>{% break %}{% endif %}{% endfor %}
+        </div>
+        {% assign selected = profile.publications | where: 'selected', true %}
+        {% assign previous_year = '' %}
+        {% for paper in selected %}
+          {% if paper.year != previous_year %}
+            {% unless forloop.first %}</div></details>{% endunless %}
+            <details class="pub-year" open><summary class="pub-year-summary">{{ paper.year }}</summary><div class="pub-year-list">
+            {% assign previous_year = paper.year %}
+          {% endif %}
+          <article class="publication" id="paper-{{ paper.id | escape }}">
+            {% if paper.image %}<div class="figure-slot"><img src="{{ paper.image | relative_url }}" alt="{{ paper.title | escape }}" loading="lazy"></div>{% endif %}
+            <div class="pub-info"><h4 class="pub-title">{{ paper.title | escape }}</h4><p class="pub-authors">{{ paper.authors | join: ', ' | escape }}</p><p class="pub-venue">{{ paper.venue | escape }}, {{ paper.year }}</p>
+              {% if paper.summary %}<p class="pub-summary">{{ paper.summary[lang] | escape }}</p>{% endif %}
+              <div class="paper-links">{% if paper.paper %}<a href="{{ paper.paper | escape }}">{% if lang == 'zh' %}论文{% else %}Paper{% endif %}</a>{% endif %}{% if paper.code %}<a href="{{ paper.code | escape }}">Code</a>{% endif %}</div>
+            </div>
+          </article>
+          {% if forloop.last %}</div></details>{% endif %}
+        {% endfor %}
+      </section>
+      <section class="section" id="career">
+        <div class="section-header"><h2>{% if lang == 'zh' %}职业经历{% else %}Career{% endif %}</h2></div>
+        {% assign records = profile.career | concat: profile.education %}
+        {% for item in records %}
+          {% assign title = item.title | default: item.degree %}
+          <article class="record career-record"><div class="record-date career-date">{{ item.dates[lang] | default: item.dates | escape }}</div><p class="career-description">{{ title[lang] | escape }} · {{ item.institution[lang] | escape }}{% if item.supervisors %}<span class="record-supervisors">{% if lang == 'zh' %}；导师：{% elsif item.supervisors.size > 1 %}; Supervisors: {% else %}; Supervisor: {% endif %}{% for person in item.supervisors %}{% unless forloop.first %}{% if lang == 'zh' %}、{% else %} and {% endif %}{% endunless %}<a href="{{ person.url | escape }}">{{ person.name[lang] | escape }}</a>{% endfor %}</span>{% endif %}</p></article>
+        {% endfor %}
+      </section>
+      <section class="section" id="awards">
+        <div class="section-header"><h2>{% if lang == 'zh' %}荣誉与奖励{% else %}Awards{% endif %}</h2></div>
+        {% assign sorted_awards = profile.awards | sort: 'dates' | reverse %}
+        {% assign previous_year = '' %}
+        {% for item in sorted_awards %}
+          {% assign year = item.dates | slice: 0, 4 %}
+          {% if year != previous_year %}
+            {% unless forloop.first %}</div></details>{% endunless %}
+            <details class="award-year" open><summary class="award-year-summary">{{ year }}</summary><div class="award-year-list">
+            {% assign previous_year = year %}
+          {% endif %}
+          <article class="record award-entry"><span class="award-icon" aria-hidden="true">◇</span><p class="award-description">{% for part in item.parts %}{% if part.italic %}<em>{{ part.text[lang] | escape }}</em>{% else %}{{ part.text[lang] | escape }}{% endif %}{% endfor %}</p><div class="record-date award-date">{{ item.dates | escape }}</div></article>
+          {% if forloop.last %}</div></details>{% endif %}
+        {% endfor %}
+      </section>
+      <section class="section" id="patents">
+        <div class="section-header"><h2>{% if lang == 'zh' %}专利{% else %}Patents{% endif %}</h2></div>
+        <div class="patent-list">
+          {% assign sorted_patents = profile.patents | sort: 'dates' | reverse %}
+          {% for item in sorted_patents %}
+            <article class="record patent-record"><div><h3 class="patent-title">{{ item.title[lang] | escape }}</h3>
+              <details class="patent-details"><summary class="patent-more-info">{% if lang == 'zh' %}详细信息{% else %}More info{% endif %}</summary>
+                <p>{% if lang == 'zh' %}专利号：{% else %}Patent No.: {% endif %}{{ item.number | escape }}</p>
+                <p>{% if lang == 'zh' %}授权状态：{% else %}Status: {% endif %}{{ item.status[lang] | escape }}</p>
+                <p>{% if lang == 'zh' %}发明人：{% else %}Inventors: {% endif %}{{ item.inventors[lang] | escape }}</p>
+                <p>{% if lang == 'zh' %}申请人：{% else %}Applicants: {% endif %}{{ item.applicants[lang] | escape }}</p>
+              </details></div><div class="record-date patent-date">{{ item.dates | escape }}</div></article>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-main">
+          <div class="footer-identity">
+            <a class="footer-logo brand-logo" href="#home" aria-label="{{ profile.lab_logo_alt | escape }} — {% if lang == 'zh' %}首页{% else %}Home{% endif %}"><img class="lab-logo" src="{{ profile.lab_logo | relative_url }}" alt="{{ profile.lab_logo_alt | escape }}"></a>
+            {% if profile.email %}<p class="footer-email"><a href="mailto:{{ profile.email | escape }}">{{ profile.email | escape }}</a></p>{% endif %}
+          </div>
+          <div class="footer-links">
+            <h3 class="footer-heading">{% if lang == 'zh' %}常用链接{% else %}Useful Links{% endif %}</h3>
+            <ul class="footer-link-list"><li><a href="#home">{% if lang == 'zh' %}王学超个人主页{% else %}Homepage of Xuechao Wang{% endif %}</a></li></ul>
+          </div>
+        </div>
+        <div class="footer-bottom"><span class="footer-copyright">© {{ site.time | date: '%Y' }} {{ profile.lab_logo_alt | escape }}{% if lang == 'zh' %}，{% else %}, {% endif %}{{ profile.affiliation[lang] | escape }}</span><a class="footer-top" href="#home">{% if lang == 'zh' %}返回顶部{% else %}Back to top{% endif %} ↑</a></div>
+      </div>
+    </footer>
+  </div>
+  <script type="application/json" id="academic-data">{{ profile | jsonify }}</script>
+  <script src="{{ '/assets/js/academic-v2.js' | relative_url }}" defer></script>
+</body>
+</html>

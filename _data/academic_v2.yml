@@ -1,0 +1,265 @@
+# Version 2 website content. Edit this file to update the English/Chinese pages together.
+name: Xuechao Wang
+name_zh: 王学超
+lab_logo: /images/shmtu-xc-lab.webp
+lab_logo_alt: SHMTU XC Lab
+photo: /images/xuechao-profile.webp
+photo_alt:
+  en: Xuechao Wang
+  zh: 王学超
+photo_motto:
+  en: Stay curious, keep exploring.
+  zh: 保持好奇，不断探索。
+role:
+  en: Lecturer, School of Science
+  zh: 理学院讲师
+affiliation:
+  en: Shanghai Maritime University
+  zh: 上海海事大学
+affiliation_url: https://www.shmtu.edu.cn/
+school:
+  en: School of Science
+  zh: 理学院
+email: xc.wang@shmtu.edu.cn
+bio:
+  en: "My research focuses on big data analysis, amodal segmentation, vision foundation models, and explainable artificial intelligence. I would be happy to explore new research opportunities together! 😊"
+  zh: "我的研究主要聚焦于大数据分析、非模态分割、视觉基础模型和可解释人工智能。期待与大家共同探索新的科研机会！ 😊"
+links:
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?hl=en&user=OrhKxR0AAAAJ
+  - label: ORCID
+    url: https://orcid.org/0009-0002-3067-1465
+  - label: GitHub
+    url: https://github.com/shmtu-xc-lab
+interests:
+  - title: {en: "Efficient Deep Learning", zh: "高效深度学习"}
+    description: {en: "Lightweight architectures and efficient learning from complex, multidimensional data.", zh: "面向复杂多维数据的轻量化模型与高效学习方法。"}
+  - title: {en: "Explainable AI", zh: "可解释人工智能"}
+    description: {en: "Interpretable representations and explainable predictions for trustworthy AI.", zh: "研究可解释特征表征和预测方法，构建可信人工智能。"}
+  - title: {en: "Foundation Models", zh: "基础模型"}
+    description: {en: "Adaptation and generalization of foundation models for visual understanding.", zh: "面向视觉理解的基础模型适配与泛化。"}
+publications:
+  - id: pointexplainer
+    title: "PointExplainer: towards transparent Parkinson's disease diagnosis"
+    authors: [Xuechao Wang, Sven Nõmm, Junqing Huang, Kadri Medijainen, Aaro Toomela, Michael Ruzhansky]
+    venue: Information Fusion
+    year: 2026
+    type: journal
+    selected: true
+    doi: 10.1016/j.inffus.2025.104064
+    paper: http://dx.doi.org/10.1016/j.inffus.2025.104064
+    code: https://github.com/shmtu-xc-lab/PointExplainer
+    bibtex: false
+    image: /images/publications/pointexplainer.webp
+    summary: {en: "This is our first work on explainable deep learning. Using dynamic handwriting analysis as an application, we aim to highlight the regions that contribute most to black-box model decisions and introduce quantitative metrics to assess the reliability of the explanations.", zh: "这是我们在深度学习可解释性领域的首篇研究工作。以动态手写数据分析为应用背景，旨在突出对黑盒模型判别具有重要影响的区域，并设计定量指标评估解释结果的可信性。"}
+  - id: lstm-cnn
+    title: "LSTM-CNN: An efficient diagnostic network for Parkinson's disease utilizing dynamic handwriting analysis"
+    authors: [Xuechao Wang, Junqing Huang, Marianna Chatzakou, Kadri Medijainen, Aaro Toomela, Sven Nõmm, Michael Ruzhansky]
+    venue: Computer Methods and Programs in Biomedicine
+    year: 2024
+    type: journal
+    selected: true
+    doi: 10.1016/j.cmpb.2024.108066
+    paper: http://dx.doi.org/10.1016/j.cmpb.2024.108066
+    code: https://github.com/shmtu-xc-lab/LSTMCNN
+    bibtex: false
+    image: /images/publications/lstm-cnn.webp
+    summary: {en: "We observed more pronounced tremors in local segments of dynamic handwriting from patients with Parkinson’s disease. Motivated by this observation, we developed an efficient patch-based diagnostic approach that focuses on local handwriting patterns.", zh: "我们观察到帕金森病患者在动态手写过程中表现出更明显的局部震颤。基于这一观察，我们设计了一种关注局部手写特征的高效诊断方法。"}
+  - id: multidimensional-cnn
+    title: "Comparison of one- two- and three-dimensional CNN models for drawing-test-based diagnostics of the Parkinson’s disease"
+    authors: [Xuechao Wang, Junqing Huang, Marianna Chatzakou, Sven Nõmm, Elli Valla, Kadri Medijainen, Pille Taba, Aaro Toomela, Michael Ruzhansky]
+    venue: Biomedical Signal Processing and Control
+    year: 2024
+    type: journal
+    selected: true
+    doi: 10.1016/j.bspc.2023.105436
+    paper: http://dx.doi.org/10.1016/j.bspc.2023.105436
+    code: https://github.com/shmtu-xc-lab/1D-2D-3D
+    bibtex: false
+    image: /images/publications/multidimensional-cnn.webp
+    summary: {en: "This work systematically compares three representations of dynamic handwriting data—1D time series, 2D images, and 3D point clouds—to investigate their impact on handwriting-based diagnosis.", zh: "本研究系统比较动态手写数据的一维时序、二维图像和三维点云三种表征形式，探究不同数据表征对手写分析与诊断性能的影响。"}
+  - id: semi-sparsity
+    title: Semi-Sparsity for Smoothing Filters
+    authors: [Junqing Huang, Haihui Wang, Xuechao Wang, Michael Ruzhansky]
+    venue: IEEE Transactions on Image Processing
+    year: 2023
+    type: journal
+    selected: true
+    paper: https://ieeexplore.ieee.org/abstract/document/10054601
+    bibtex: false
+    image: /images/publications/semi-sparsity.webp
+    summary: {en: "This work proposes a semi-sparsity smoothing method based on generalized L0-norm minimization in higher-order gradient domains, enabling the simultaneous preservation of salient edges and corners and accurate fitting of smooth polynomial surfaces.", zh: "本研究提出了一种基于高阶梯度域广义 L0 范数最小化的半稀疏平滑方法，在保留显著边缘和角点等结构特征的同时，实现对光滑多项式曲面的准确拟合。"}
+  - id: lightweight-cnn
+    title: "A Light-weight CNN Model for Efficient Parkinson's Disease Diagnostics"
+    authors: [Xuechao Wang, Junqing Huang, Marianna Chatzakou, Kadri Medijainen, Pille Taba, Aaro Toomela, Sven Nõmm, Michael Ruzhansky]
+    venue: 36th IEEE International Symposium on Computer-Based Medical Systems (CBMS)
+    year: 2023
+    type: conference
+    selected: true
+    doi: 10.1109/cbms58004.2023.00289
+    paper: http://dx.doi.org/10.1109/cbms58004.2023.00289
+    bibtex: false
+    award: {en: "TCCLS Best Student Paper Award", zh: "TCCLS 最佳学生论文奖"}
+    image: /images/publications/lightweight-cnn.webp
+    summary: {en: "This was my first research paper, which received the TCCLS Best Student Paper Award at IEEE CBMS 2023.", zh: "这是我的首篇学术论文，并获得了 IEEE CBMS 2023 会议的 TCCLS 最佳学生论文奖。"}
+  - id: efficient-neural-network
+    title: "An Efficient Neural Network for the Diagnosis of Parkinson’s Disease Using Dynamic Handwriting Analysis"
+    authors: [Xuechao Wang, Sven Nõmm, Junqing Huang, Marianna Chatzakou, Michael Ruzhansky]
+    venue: Extended Abstracts MWCAPDE 2023
+    year: 2024
+    type: chapter
+    selected: false
+    paper: https://link.springer.com/chapter/10.1007/978-3-031-41665-1_11
+    doi: 10.1007/978-3-031-41665-1_11
+  - id: text-matching
+    title: Text Matching as Time Series Matching
+    authors: [Xuechao Wang]
+    venue: Extended Abstracts 2021/2022
+    year: 2024
+    type: chapter
+    selected: false
+    paper: https://link.springer.com/chapter/10.1007/978-3-031-42539-4_32
+    doi: 10.1007/978-3-031-42539-4_32
+  - id: particle-small-data
+    title: Performing Particle Image Segmentation on an Extremely Small Dataset
+    authors: [Marianna Chatzakou, Junqing Huang, Bogdan V. Parakhonskiy, Michael Ruzhansky, Andre G. Skirtach, Junnan Song, Xuechao Wang]
+    venue: Extended Abstracts 2021/2022
+    year: 2024
+    type: chapter
+    selected: false
+    paper: https://link.springer.com/chapter/10.1007/978-3-031-42539-4_33
+    doi: 10.1007/978-3-031-42539-4_33
+projects:
+  - title: {en: "Special Research Fund (BOF)", zh: "特别研究基金（BOF）"}
+    status: completed
+    type: {en: "Doctoral Research Funding", zh: "博士科研资助"}
+    role: {en: "Funding Recipient", zh: "获资助人"}
+    period: "2025.08 – 2026.01"
+    funding: {en: "EUR 16,912", zh: "16,912 欧元"}
+    pi: {en: "Xuechao Wang", zh: "王学超"}
+    funder: {en: "Ghent University", zh: "根特大学"}
+    institution: {en: "Ghent University", zh: "根特大学"}
+  - title: {en: "Detection of Impurities in Alloy Powders", zh: "合金粉末杂质检测"}
+    status: completed
+    type: {en: "Industry–Academia Research Collaboration", zh: "产学研合作科研项目"}
+    role: {en: "Project Participant", zh: "项目参与人"}
+    period: "2019.03 – 2020.09"
+    funding: {en: "RMB 800,000", zh: "80 万元人民币"}
+    pi: {en: "Prof. Haihui Wang", zh: "王海辉教授"}
+    funder: {en: "AECC Beijing Institute of Aeronautical Materials", zh: "中国航发北京航空材料研究院"}
+    institution: {en: "Beihang University", zh: "北京航空航天大学"}
+news:
+  - date: "2026.11.24"
+    text: {en: "Attended the DSH International Shipping Innovation Conference.", zh: "参加滴水湖高能级航运服务业创新大会。"}
+  - date: "2026.11.16"
+    parts:
+      - text: {en: "Joined the School of Science at ", zh: "入职"}
+      - text: {en: "Shanghai Maritime University", zh: "上海海事大学"}
+        url: https://www.shmtu.edu.cn/
+      - text: {en: " as a lecturer.", zh: "理学院，担任讲师。"}
+  - date: "2026.03.16"
+    parts:
+      - text: {en: "Returned to Ghent University for a two-month research visit at the ", zh: "重返根特大学，在 "}
+      - text: {en: "Ghent Analysis & PDE Center", zh: "Ghent Analysis & PDE Center"}
+        url: https://analysis-pde.org/
+      - text: {en: ".", zh: " 开展为期两个月的学术访问。"}
+  - date: "2026.01.23"
+    parts:
+      - text: {en: "Received my Ph.D. in Computer Science from Ghent University under the supervision of ", zh: "获得根特大学计算机科学博士学位，师从 "}
+      - text: {en: "Prof. Michael Ruzhansky", zh: "Michael Ruzhansky 教授"}
+        url: https://ruzhansky.org/
+      - text: {en: " and ", zh: " 和 "}
+      - text: {en: "Prof. Sven Nõmm", zh: "Sven Nõmm 教授"}
+        url: https://www.etis.ee/CV/Sven_N%C3%B5mm/eng/
+      - text: {en: ".", zh: "。"}
+  - date: "2025.12.22"
+    parts:
+      - text: {en: "Published my ", zh: "发表"}
+      - text: {en: "first paper in an IF > 10 journal", zh: "首篇影响因子超过10的期刊论文"}
+        url: https://doi.org/10.1016/j.inffus.2025.104064
+      - text: {en: " (Information Fusion).", zh: "（Information Fusion）。"}
+  - date: "2025.09.01"
+    text: {en: "Received funding from Ghent University’s Special Research Fund (BOF).", zh: "获得根特大学特别研究基金（BOF）资助。"}
+  - date: "2024.02.14"
+    text: {en: "Published my first journal paper in Computer Methods and Programs in Biomedicine.", zh: "在 Computer Methods and Programs in Biomedicine 发表首篇期刊论文。"}
+  - date: "2023.06.24"
+    text: {en: "Gave my first oral presentation at an international conference (IEEE CBMS 2023, L’Aquila, Italy) and received the TCCLS Best Student Paper Award.", zh: "首次在国际学术会议（IEEE CBMS 2023，意大利拉奎拉）作口头报告，并获 TCCLS 最佳学生论文奖。"}
+  - date: "2023.06.20"
+    text: {en: "An invention patent developed in collaboration with the AECC Beijing Institute of Aeronautical Materials was granted.", zh: "与中国航发北京航空材料研究院合作的发明专利获授权。"}
+  - date: "2022.12.20"
+    text: {en: "An invention patent developed in collaboration with Peking University School of Stomatology was granted.", zh: "与北京大学口腔医学院合作的发明专利获授权。"}
+  - date: "2021.09.01"
+    text: {en: "Began my full-time Ph.D. studies in Computer Science at Ghent University, Belgium.", zh: "赴比利时根特大学全日制攻读计算机科学博士学位。"}
+  - date: "2021.01.31"
+    parts:
+      - text: {en: "Received my M.Sc. in Mathematics from the School of Mathematical Sciences at Beihang University under the supervision of ", zh: "获得北京航空航天大学数学科学学院数学硕士学位，师从"}
+      - text: {en: "Prof. Haihui Wang", zh: "王海辉教授"}
+        url: https://math.buaa.edu.cn/info/1044/4766.htm
+      - text: {en: ".", zh: "。"}
+  - date: "2020.12.23"
+    text: {en: "Presented the final report on our laboratory’s collaborative research project at the AECC Beijing Institute of Aeronautical Materials.", zh: "赴中国航发北京航空材料研究院，进行实验室合作科研项目的终期汇报。"}
+research_group:
+  introduction:
+    en: "I am currently building my research group at Shanghai Maritime University. If you are interested in exploring research opportunities or potential collaborations, "
+    zh: "目前正在上海海事大学筹建自己的科研团队。欢迎感兴趣的同学和同行"
+  contact:
+    en: "feel free to get in touch"
+    zh: "联系交流"
+  ending:
+    en: "! 😊"
+    zh: "，共同探索科研与合作机会！ 😊"
+career:
+  - title: {en: "Lecturer", zh: "讲师"}
+    institution: {en: "School of Science, Shanghai Maritime University, China", zh: "上海海事大学理学院"}
+    dates: {en: "2026.11 – Present", zh: "2026.11 – 至今"}
+  - title: {en: "Research Visit", zh: "学术访问"}
+    institution: {en: "Ghent Analysis & PDE Center, Ghent University, Belgium", zh: "比利时根特大学分析与偏微分方程中心"}
+    dates: "2026.03 – 2026.05"
+education:
+  - degree: {en: "Ph.D. in Computer Science", zh: "计算机科学博士"}
+    institution: {en: "Ghent University, Belgium", zh: "比利时根特大学"}
+    dates: "2021.09 – 2026.01"
+    supervisors:
+      - name: {en: "Prof. Michael Ruzhansky", zh: "Michael Ruzhansky 教授"}
+        url: https://ruzhansky.org/
+      - name: {en: "Prof. Sven Nõmm", zh: "Sven Nõmm 教授"}
+        url: https://www.etis.ee/CV/Sven_N%C3%B5mm/eng/
+  - degree: {en: "M.Sc. in Mathematics", zh: "数学硕士"}
+    institution: {en: "Beihang University, China", zh: "北京航空航天大学"}
+    dates: "2018.09 – 2021.01"
+    supervisors:
+      - name: {en: "Prof. Haihui Wang", zh: "王海辉教授"}
+        url: https://math.buaa.edu.cn/info/1044/4766.htm
+  - degree: {en: "B.Sc. in Mathematics and Applied Mathematics", zh: "数学与应用数学学士"}
+    institution: {en: "Shandong Normal University, China", zh: "山东师范大学"}
+    dates: "2014.09 – 2018.09"
+awards:
+  - category: award
+    dates: "2023.06"
+    parts:
+      - text: {en: "Xuechao Wang", zh: "王学超"}
+        italic: true
+      - text: {en: " received the ", zh: "获得 IEEE CBMS 2023 会议的 "}
+      - text: {en: "TCCLS Best Student Paper Award", zh: "TCCLS 最佳学生论文奖"}
+      - text: {en: " at IEEE CBMS 2023.", zh: "。"}
+  - category: scholarship
+    dates: "2021.08"
+    parts:
+      - text: {en: "Xuechao Wang", zh: "王学超"}
+        italic: true
+      - text: {en: " received a ", zh: "获得根特分析与偏微分方程中心的"}
+      - text: {en: "full PhD scholarship", zh: "全额博士奖学金"}
+      - text: {en: " from the Ghent Analysis & PDE Center.", zh: "。"}
+patents:
+  - title: {en: "Method for Identifying Inclusions in Alloy Powders Based on Microscopic Imaging", zh: "一种基于显微成像的合金粉末夹杂物的识别方法"}
+    number: CN113705531B
+    inventors: {en: "Haihui Wang, Dan Wu, Xuejun Luo, Xuechao Wang", zh: "王海辉、武丹、罗学军、王学超"}
+    status: {en: "Granted Chinese invention patent", zh: "中国发明专利（已授权）"}
+    applicants: {en: "Beihang University; AECC Beijing Institute of Aeronautical Materials", zh: "北京航空航天大学；中国航发北京航空材料研究院"}
+    dates: "2023.06.20"
+  - title: {en: "Machine Learning-Based Method and System for Predicting Prognostic Survival Stages", zh: "基于机器学习的预后生存阶段预测方法和系统"}
+    number: CN114496306B
+    inventors: {en: "Xin Peng, Haihui Wang, Mengqi Jia, Xuechao Wang, Min Gao, Guangyan Yu, Wenbo Zhang, Wen Du, Yao Yu, Peng Ye", zh: "彭歆、王海辉、贾梦琪、王学超、高敏、俞光岩、章文博、杜文、于尧、叶鹏"}
+    status: {en: "Granted Chinese invention patent", zh: "中国发明专利（已授权）"}
+    applicants: {en: "Peking University School of Stomatology; Beihang University", zh: "北京大学口腔医学院；北京航空航天大学"}
+    dates: "2022.12.20"
