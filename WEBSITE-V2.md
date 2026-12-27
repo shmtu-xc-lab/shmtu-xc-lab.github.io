@@ -5,7 +5,7 @@ This bilingual website is deployed using GitHub Pages from the `master` branch. 
 ## Maintain content
 
 - `_data/academic_v2.yml`: biography, profile links, projects, publications, news, awards and patents. Edit bilingual content here. The career, education, projects, awards and patents records are retained but not currently displayed.
-- `files/xuechao_cv_en.pdf`: current English CV; replace this PDF and keep its path to update the CV link in both languages.
+- `files/CV_Xuechao_Wang.pdf`: current English CV; replace this PDF and keep its path to update the CV link and default download filename in both languages. Also replace the compatibility copy at `files/xuechao_cv_en.pdf` with the same PDF so existing links stay current.
 - `images/`: the profile portrait, paper thumbnails, and the retained (currently unused) SHMTU XC Lab logo. Set a publication's `image` to its relative path, such as `/images/publications/example.webp`.
 - `selected: true` displays a publication on the homepage. The All publications link points to Google Scholar.
 - `_config.yml`: the GitHub Pages URL, repository and legacy author settings.
