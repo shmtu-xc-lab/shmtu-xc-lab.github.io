@@ -1,8 +1,6 @@
 # Version 2 website content. Edit this file to update the English/Chinese pages together.
 name: Xuechao Wang
 name_zh: 王学超
-lab_logo: /images/shmtu-xc-lab.webp
-lab_logo_alt: SHMTU XC Lab
 photo: /images/xuechao-profile.webp
 photo_alt:
   en: Xuechao Wang
@@ -21,16 +19,32 @@ school:
   en: School of Science
   zh: 理学院
 email: xc.wang@shmtu.edu.cn
+cv_pdf: /files/xuechao_cv_en.pdf
+bio_background:
+  - text: {en: "I received my Ph.D. in Computer Science from ", zh: "2026年获得"}
+  - text: {en: "Ghent University", zh: "比利时根特大学"}
+  - text: {en: " in 2026, under the supervision of ", zh: "计算机科学博士学位，师从 "}
+  - text: {en: "Prof. Michael Ruzhansky", zh: "Michael Ruzhansky 教授"}
+    url: https://ruzhansky.org/
+  - text: {en: " and ", zh: "和 "}
+  - text: {en: "Prof. Sven Nõmm", zh: "Sven Nõmm 教授"}
+    url: https://www.etis.ee/CV/Sven_N%C3%B5mm/eng/
+  - text: {en: ". Previously, I received my M.Sc. in Mathematics from ", zh: "。2021年获得"}
+  - text: {en: "Beihang University", zh: "北京航空航天大学"}
+  - text: {en: " in 2021, under the supervision of ", zh: "数学硕士学位，师从"}
+  - text: {en: "Prof. Haihui Wang", zh: "王海辉教授"}
+    url: https://math.buaa.edu.cn/info/1044/4766.htm
+  - text: {en: ".", zh: "。"}
 bio:
-  en: "My research focuses on big data analysis, amodal segmentation, vision foundation models, and explainable artificial intelligence. I would be happy to explore new research opportunities together! 😊"
-  zh: "我的研究主要聚焦于大数据分析、非模态分割、视觉基础模型和可解释人工智能。期待与大家共同探索新的科研机会！ 😊"
+  en: "My research focuses on big data analysis, amodal segmentation, vision foundation models, and explainable artificial intelligence. I’m always happy to discuss potential research collaborations! 😊"
+  zh: "我的研究主要聚焦于大数据分析、非模态分割、视觉基础模型和可解释人工智能。很乐意与大家探讨潜在的科研合作！ 😊"
 links:
   - label: Google Scholar
     url: https://scholar.google.com/citations?hl=en&user=OrhKxR0AAAAJ
-  - label: ORCID
-    url: https://orcid.org/0009-0002-3067-1465
   - label: GitHub
     url: https://github.com/shmtu-xc-lab
+  - label: ORCID
+    url: https://orcid.org/0009-0002-3067-1465
 interests:
   - title: {en: "Efficient Deep Learning", zh: "高效深度学习"}
     description: {en: "Lightweight architectures and efficient learning from complex, multidimensional data.", zh: "面向复杂多维数据的轻量化模型与高效学习方法。"}
@@ -198,16 +212,6 @@ news:
       - text: {en: ".", zh: "。"}
   - date: "2020.12.23"
     text: {en: "Presented the final report on our laboratory’s collaborative research project at the AECC Beijing Institute of Aeronautical Materials.", zh: "赴中国航发北京航空材料研究院，进行实验室合作科研项目的终期汇报。"}
-research_group:
-  introduction:
-    en: "I am currently building my research group at Shanghai Maritime University. If you are interested in exploring research opportunities or potential collaborations, "
-    zh: "目前正在上海海事大学筹建自己的科研团队。欢迎感兴趣的同学和同行"
-  contact:
-    en: "feel free to get in touch"
-    zh: "联系交流"
-  ending:
-    en: "! 😊"
-    zh: "，共同探索科研与合作机会！ 😊"
 career:
   - title: {en: "Lecturer", zh: "讲师"}
     institution: {en: "School of Science, Shanghai Maritime University, China", zh: "上海海事大学理学院"}

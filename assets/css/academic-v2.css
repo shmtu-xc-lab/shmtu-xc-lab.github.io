@@ -10,8 +10,6 @@ button{font:inherit;cursor:pointer}
 .site-header{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:#fff}
 .nav-shell{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:28px}
 .brand{color:var(--ink);font-weight:700;font-size:19px;letter-spacing:-.035em;white-space:nowrap}
-.brand-logo{display:block;position:relative;overflow:hidden;flex:none;width:218px;height:34px}
-.lab-logo{display:block;position:absolute;top:50%;left:50%;width:252px;height:auto;max-width:none;transform:translate(-50%,-50%)}
 .nav-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
 .nav-links a{font-size:14px;color:var(--muted);padding:24px 0 22px;border-bottom:2px solid transparent;white-space:nowrap}
 .nav-links a[aria-current=location]{color:var(--blue);border-color:var(--blue);font-weight:600}
@@ -20,6 +18,7 @@ main{min-height:calc(100vh - 150px)}
 .hero{display:grid;grid-template-columns:196px 1fr;gap:38px;align-items:center;padding:56px 0 43px}
 .profile-image{display:block;width:196px;height:196px;object-fit:contain;object-position:center;border-radius:50%;background:transparent;clip-path:circle(45% at 49.5% 50%)}
 .profile-portrait{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.profile-caption{width:100%;text-align:center}
 .profile-motto{margin:1px 0 0;color:var(--muted);font-size:13px;line-height:1.5;font-style:italic;font-weight:400;text-align:center}
 .profile-name{font-size:clamp(30px,4.5vw,43px);line-height:1.15;letter-spacing:-.04em;margin:0 0 8px;font-weight:650}
 .native-name{font-size:.47em;font-weight:500;letter-spacing:0;color:var(--muted);display:inline-block;margin-left:12px;white-space:nowrap}
@@ -27,7 +26,9 @@ main{min-height:calc(100vh - 150px)}
 .affiliation{margin:1px 0 2px;font-size:16px;color:var(--blue)}
 .profile-email{font-size:14px;margin:0 0 15px;font-weight:500}
 .bio{font-size:16px;margin:0;max-width:700px}
-.profile-links{display:flex;flex-wrap:wrap;gap:9px 18px;align-items:center;margin:18px 0 0;font-size:14px;font-weight:600}
+.bio+.bio{margin-top:12px}
+.profile-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;align-items:center;margin:10px 0 0;font-size:12px;font-weight:500}
+.profile-links a{white-space:nowrap}
 .profile-links a+a:before,.paper-links>a+a:before{content:"";display:none}
 .section{padding:29px 0 32px;border-top:1px solid var(--line);scroll-margin-top:85px}
 .hero{scroll-margin-top:85px}
@@ -90,10 +91,6 @@ main{min-height:calc(100vh - 150px)}
 .page-intro h1{ font-size:36px;line-height:1.2;letter-spacing:-.035em;margin:0 0 10px;font-weight:650}
 .page-intro p{margin:0;color:var(--muted)}
 .record{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
-.record.career-record{grid-template-columns:144px minmax(0,1fr);gap:16px;padding:10px 0;align-items:baseline}
-.record.career-record:first-of-type{padding-top:0}
-.record .career-date{font-size:13px;font-weight:400;white-space:nowrap}
-.record .career-description{font-size:14px;color:var(--ink);font-weight:400;line-height:1.65;margin:0}
 .record.award-entry{grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0}
 .record.award-entry:first-of-type{padding-top:3px}
 .award-icon{display:inline-flex;align-items:center;justify-content:center;color:#626d77;align-self:start;margin-top:2px}
@@ -106,7 +103,6 @@ main{min-height:calc(100vh - 150px)}
 .cv-group + .cv-group{margin-top:23px}
 .cv-subheading{font-size:17px;margin:0 0 11px;font-weight:650}
 .record p{margin:0;color:var(--muted);font-size:14px}
-.career-description .record-supervisors{display:inline}
 .record.patent-record{align-items:start;padding:12px 0}
 .record.patent-record:first-of-type{padding-top:0}
 .record .patent-title{font-weight:400;font-size:15px;margin:0;line-height:1.55}
@@ -120,8 +116,7 @@ main{min-height:calc(100vh - 150px)}
 .footer-inner{padding-block:30px 17px}
 .footer-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,auto);gap:32px;align-items:start;padding-bottom:25px}
 .footer-identity{min-width:0}
-.footer-logo{margin-bottom:13px;width:218px;height:34px;mix-blend-mode:multiply}
-.footer-logo .lab-logo{width:252px;filter:grayscale(1) contrast(3)}
+.footer-name{display:inline-block;color:#111;font-size:18px;font-weight:600;line-height:1.5}
 .footer-email{font-size:14px;line-height:1.65;margin:7px 0 0;overflow-wrap:anywhere}
 .footer-email a{color:#111}
 .footer-heading{font-size:14px;font-weight:650;color:var(--ink);margin:1px 0 9px}
@@ -135,8 +130,6 @@ main{min-height:calc(100vh - 150px)}
 @media(max-width:900px){
  .nav-shell{min-height:auto;gap:5px;flex-wrap:wrap;padding-top:15px}
  .brand{font-size:17px}
- .brand-logo{width:190px;height:30px}
- .lab-logo{width:219px}
  .nav-links{gap:0 16px;width:100%}
  .nav-links a{padding:8px 0 11px;font-size:13px}
  .nav-links .language{padding-left:12px;margin-left:auto}
@@ -160,7 +153,6 @@ main{min-height:calc(100vh - 150px)}
  .profile-image{width:112px;height:112px}
  .profile-portrait{width:112px}
  .profile-name{font-size:34px}
- .profile-links{gap:12px;margin-top:13px}
  .interest-grid{grid-template-columns:1fr;gap:19px}
  .project-meta{grid-template-columns:minmax(0,1fr);column-gap:0}
  .project-field{grid-template-columns:minmax(110px,auto) minmax(0,1fr)}
@@ -173,15 +165,10 @@ main{min-height:calc(100vh - 150px)}
  .record{grid-template-columns:1fr;gap:5px}
  .record.patent-record{grid-template-columns:minmax(0,1fr) auto;gap:12px}
  .record .patent-title{font-size:14px}
- .record.career-record{grid-template-columns:112px minmax(0,1fr);gap:10px}
- .record .career-date{font-size:12px}
- .record .career-description{font-size:13px}
  .record.award-entry{grid-template-columns:22px minmax(0,1fr) auto;gap:8px}
  .record .award-description{font-size:14px}
  .footer-inner{padding-block:24px 15px}
  .footer-main{grid-template-columns:1fr;gap:20px;padding-bottom:20px}
- .footer-logo{width:190px;height:30px}
- .footer-logo .lab-logo{width:219px}
  .footer-link-list{display:flex;flex-wrap:wrap;gap:8px 16px}
  .footer-bottom{gap:10px;flex-wrap:wrap}
 }
@@ -190,4 +177,3 @@ main{min-height:calc(100vh - 150px)}
 @media(max-width:900px){.section,.hero{scroll-margin-top:125px}}
 @media(max-width:540px){.section,.hero{scroll-margin-top:155px}}
 
-.research-group-intro{margin:0;font-size:15px;line-height:1.65}

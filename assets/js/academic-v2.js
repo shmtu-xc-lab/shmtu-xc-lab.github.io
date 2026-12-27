@@ -6,25 +6,31 @@
   const base = document.body.dataset.base || '';
   const preview = document.body.dataset.preview === 'true';
   const photoPreview = document.body.dataset.photoPreview || '';
-  const pages = ['home', 'group', 'projects', 'publications', 'career', 'awards', 'patents'];
+  // The standalone preview embeds the PDF; GitHub Pages serves the same file directly.
+  const cvUrl = data.cv_pdf ? (
+    preview && data.cv_pdf_base64
+      ? URL.createObjectURL(new Blob([Uint8Array.from(atob(data.cv_pdf_base64), c => c.charCodeAt(0))], {type:'application/pdf'}))
+      : base + data.cv_pdf
+  ) : '';
+  const pages = ['home', 'news', 'publications'];
   const navPages = pages;
-  const targets = {home:'home',group:'research-group',projects:'projects',publications:'selected-publications',career:'career',awards:'awards',patents:'patents'};
-  const legacyRoutes = {research:'projects',cv:'career',education:'career',teaching:'home',publications:'publications'};
+  const targets = {home:'home',news:'news',publications:'selected-publications'};
+  const legacyRoutes = {research:'home',projects:'home',awards:'home',patents:'home',cv:'home',education:'home',career:'home',teaching:'home',publications:'publications'};
   const labels = {
-    en: {home:'Home', group:'Group', research:'Research', publications:'Publications', teaching:'Teaching', cv:'CV',
-      interests:'Research Interests', selected:'Publications', projects:'Projects', news:'News', researchGroup:'Research Group', more:'More', all:'All publications',
+    en: {home:'Home', research:'Research', publications:'Publications', teaching:'Teaching', cv:'CV',
+      interests:'Research Interests', selected:'Publications', projects:'Projects', news:'News', more:'More', all:'All publications',
       ongoing:'Ongoing', completed:'Completed', projectType:'Type', projectRole:'Role', projectPeriod:'Period', projectFunding:'Funding', projectPI:'Principal Investigator', projectFunder:'Funder', projectInstitution:'Institution',
       journal:'Journal Articles', conference:'Conference Papers', chapter:'Book Chapters', preprint:'Preprints', paper:'Paper', arxiv:'arXiv',
       bib:'BibTeX', copy:'Copy citation', copied:'Copied', figure:'Research figure', pending:'Figure to be added', related:'Related publication',
-      career:'Career', education:'Education', awards:'Awards', patents:'Patents', applicant:'Applicants', inventors:'Inventors', moreInfo:'More info', lessInfo:'Less info', patentNumber:'Patent No.', patentStatus:'Status', experience:'Teaching & Mentoring', profile:'Academic Profile',
+      awards:'Awards', patents:'Patents', applicant:'Applicants', inventors:'Inventors', moreInfo:'More info', lessInfo:'Less info', patentNumber:'Patent No.', patentStatus:'Status', experience:'Teaching & Mentoring', profile:'Academic Profile',
       skip:'Skip to content', top:'Back to top', usefulLinks:'Useful Links', teachingIntro:'Previous teaching and student mentoring experience.',
       publicationsIntro:'', researchIntro:'', cvIntro:''},
-    zh: {home:'首页', group:'科研团队', research:'研究', publications:'论文', teaching:'教学', cv:'简历',
-      interests:'研究方向', selected:'论文', projects:'项目', news:'最新动态', researchGroup:'科研团队', more:'更多', all:'全部论文',
+    zh: {home:'首页', research:'研究', publications:'论文', teaching:'教学', cv:'简历',
+      interests:'研究方向', selected:'论文', projects:'项目', news:'最新动态', more:'更多', all:'全部论文',
       ongoing:'正在进行', completed:'已完成', projectType:'类型', projectRole:'个人角色', projectPeriod:'时间', projectFunding:'经费', projectPI:'项目负责人', projectFunder:'资助方', projectInstitution:'机构',
       journal:'期刊论文', conference:'会议论文', chapter:'书章', preprint:'预印本', paper:'论文', arxiv:'arXiv',
       bib:'BibTeX', copy:'复制引用', copied:'已复制', figure:'科研配图', pending:'待补充图片', related:'相关论文',
-      career:'职业经历', education:'教育经历', awards:'荣誉与奖励', patents:'专利', applicant:'申请人', inventors:'发明人', moreInfo:'详细信息', lessInfo:'收起详情', patentNumber:'专利号', patentStatus:'授权状态', experience:'教学与指导', profile:'学术简介',
+      awards:'荣誉与奖励', patents:'专利', applicant:'申请人', inventors:'发明人', moreInfo:'详细信息', lessInfo:'收起详情', patentNumber:'专利号', patentStatus:'授权状态', experience:'教学与指导', profile:'学术简介',
       skip:'跳转到正文', top:'返回顶部', usefulLinks:'常用链接', teachingIntro:'既往教学与学生指导经历。', publicationsIntro:'', researchIntro:'', cvIntro:''}
   };
   let language = 'en', page = 'home', S = labels.en, navItems = {}, languageControl;
@@ -36,7 +42,13 @@
   };
   function localized(x) { return typeof x === 'string' ? x : x?.[language] || x?.en || ''; }
   function link(label, href, cls) {
-    const a = el('a',cls,label); a.href = href; return a;
+    const a = el('a',cls,label); a.href = href;
+    // Keep the academic homepage open when visiting external resources.
+    if (/^https?:\/\//i.test(href)) {
+      a.setAttribute('target','_blank');
+      a.setAttribute('rel','noopener noreferrer');
+    }
+    return a;
   }
   function pathFor(p, l = language) {
     if (preview) return '#/' + l + '/' + p;
@@ -66,12 +78,9 @@
   function header() {
     const h = el('header','site-header'); h.id='top';
     const nav = el('div','container nav-shell');
-    const name = link(data.lab_logo?'':(language==='zh'?data.name_zh:data.name),pathFor('home'),'brand'+(data.lab_logo?' brand-logo':''));
-    if(data.lab_logo){
-      const logo=el('img','lab-logo');logo.alt=data.lab_logo_alt||'SHMTU XC Lab';logo.src=data.lab_logo.startsWith('/')?base+data.lab_logo:data.lab_logo;
-      name.append(logo);
-      name.setAttribute('aria-label',logo.alt+' — '+S.home);
-    }
+    const personalName=language==='zh'?data.name_zh:data.name;
+    const name=link(personalName,pathFor('home'),'brand');
+    name.setAttribute('aria-label',personalName+' — '+S.home);
     name.addEventListener('click',()=>scrollTarget('home'));
     const links = el('nav','nav-links'); links.setAttribute('aria-label',language==='zh'?'主导航':'Main navigation');
     navPages.forEach(p => {
@@ -93,14 +102,26 @@
     const hero=el('section','hero');hero.id='home';
     const img=el('img','profile-image');img.alt=localized(data.photo_alt);img.src=photoPreview || base+data.photo;
     const portrait=el('figure','profile-portrait');
-    append(portrait,img,el('figcaption','profile-motto',localized(data.photo_motto)));
+    const caption=el('figcaption','profile-caption');
+    append(portrait,img,caption);
+    caption.append(el('p','profile-motto',localized(data.photo_motto)));
     const bio=el('div','profile-copy');
     const h=el('h1','profile-name',language==='zh'?data.name_zh:data.name);
     h.append(el('span','native-name',language==='zh'?data.name:data.name_zh));
     const links=el('div','profile-links');
     data.links.forEach(x=>links.append(link(x.label,x.url)));
+    if(cvUrl){
+      const cv=link('CV',cvUrl);
+      cv.setAttribute('target','_blank');
+      cv.setAttribute('rel','noopener noreferrer');
+      cv.setAttribute('aria-label',language==='zh'?'个人简历（英文 PDF）':'CV (English PDF)');
+      links.append(cv);
+    }
+    caption.append(links);
     const email=el('p','profile-email');if(data.email)email.append(link(data.email,'mailto:'+data.email));
-    append(bio,h,el('p','profile-role',localized(data.role)),el('p','affiliation',localized(data.affiliation)),data.email?email:null,el('p','bio',localized(data.bio)),links);
+    const background=el('p','bio');
+    (data.bio_background||[]).forEach(part=>background.append(part.url?link(localized(part.text),part.url):document.createTextNode(localized(part.text))));
+    append(bio,h,el('p','profile-role',localized(data.role)),el('p','affiliation',localized(data.affiliation)),data.email?email:null,data.bio_background?.length?background:null,el('p','bio',localized(data.bio)));
     append(hero,portrait,bio);return hero;
   }
   function interestSection() {
@@ -163,6 +184,7 @@
     });
     return sec;
   }
+  // Retained optional section renderer for future reactivation.
   function projectSection(){
     const sec=section(S.projects,'projects'), tabs=el('div','project-tabs');
     tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',S.projects);
@@ -244,34 +266,7 @@
     });
     append(sec,groups,more);appendEligible();return sec;
   }
-  function researchGroupSection(){
-    const sec=section(S.researchGroup,'research-group'), p=el('p','research-group-intro');
-    const group=data.research_group;
-    append(p,document.createTextNode(localized(group.introduction)),
-      data.email?link(localized(group.contact),'mailto:'+data.email):document.createTextNode(localized(group.contact)),
-      document.createTextNode(localized(group.ending)));
-    sec.append(p);return sec;
-  }
-  function careerRows(parent,items,titleKey){
-    items.forEach(item=>{
-      const detail=el('p','career-description');
-      detail.append(document.createTextNode(localized(item[titleKey])+' · '+localized(item.institution)));
-      if(item.supervisors?.length){
-        const advisor=el('span','record-supervisors');
-        advisor.append(document.createTextNode(language==='zh'?'；导师：':(item.supervisors.length>1?'; Supervisors: ': '; Supervisor: ')));
-        item.supervisors.forEach((sup,i)=>{
-          if(i)advisor.append(document.createTextNode(language==='zh'?'、':' and '));
-          advisor.append(link(localized(sup.name),sup.url));
-        });
-        detail.append(advisor);
-      }
-      parent.append(append(el('article','record career-record'),el('div','record-date career-date',localized(item.dates)),detail));
-    });
-  }
-  function careerSection(){
-    const sec=section(S.career,'career');
-    careerRows(sec,data.career,'title');careerRows(sec,data.education,'degree');return sec;
-  }
+  // Retained optional section renderers for future reactivation.
   function awardsSection(){
     const sec=section(S.awards,'awards'), lists=new Map();
     const dateOf=a=>String(a.dates);
@@ -339,16 +334,14 @@
     append(sec,list,more);appendEligible();return sec;
   }
   function pageContent(main){
-    append(main,profile(),newsSection(),researchGroupSection(),projectSection(),selectedPubs(),careerSection(),awardsSection(),patentsSection());
+    append(main,profile(),newsSection(),selectedPubs());
   }
   function footer(){
     const foot=el('footer','site-footer'),inner=el('div','container footer-inner');
     const grid=el('div','footer-main'),identity=el('div','footer-identity'),links=el('div','footer-links');
-    const mark=link(data.lab_logo?'':data.name,pathFor('home'),'footer-logo brand-logo');
-    if(data.lab_logo){
-      const logo=el('img','lab-logo');logo.alt=data.lab_logo_alt||'SHMTU XC Lab';logo.src=data.lab_logo.startsWith('/')?base+data.lab_logo:data.lab_logo;mark.append(logo);
-    }
-    mark.setAttribute('aria-label',(data.lab_logo_alt||data.name)+' — '+S.home);
+    const personalName=language==='zh'?data.name_zh:data.name;
+    const mark=link(personalName,pathFor('home'),'footer-name');
+    mark.setAttribute('aria-label',personalName+' — '+S.home);
     mark.addEventListener('click',()=>scrollTarget('home'));
     const email=el('p','footer-email');
     if(data.email)email.append(link(data.email,'mailto:'+data.email));
@@ -362,7 +355,7 @@
     append(grid,identity,links);
     const bottom=el('div','footer-bottom'),top=link(S.top+' ↑',pathFor('home'),'footer-top');
     top.addEventListener('click',()=>scrollTarget('home'));
-    append(bottom,el('span','footer-copyright','© '+new Date().getFullYear()+' '+data.lab_logo_alt+(language==='zh'?'，':', ')+localized(data.affiliation)),top);
+    append(bottom,el('span','footer-copyright','© '+new Date().getFullYear()+' '+personalName),top);
     append(inner,grid,bottom);foot.append(inner);return foot;
   }
   function render(r){

@@ -1,17 +1,9 @@
 main:
   - title: "Home"
     url: /
-  - title: "Group"
-    url: /#research-group
-  - title: "Projects"
-    url: /#projects
+  - title: "News"
+    url: /#news
   - title: "Publications"
     url: /#selected-publications
-  - title: "Career"
-    url: /#career
-  - title: "Awards"
-    url: /#awards
-  - title: "Patents"
-    url: /#patents
   - title: "中文"
     url: /zh/
